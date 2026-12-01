@@ -1,0 +1,987 @@
+import { z } from "zod";
+import {
+  isoTimestampSchema,
+  nonNegativeIntSchema,
+  positiveIntSchema,
+} from "./primitives";
+
+export const agentSequenceSchema = z.string();
+
+export const agentSessionIdSchema = z.string().uuid().brand<"AgentSessionId">();
+export type AgentSessionId = z.infer<typeof agentSessionIdSchema>;
+
+export const agentTurnIdSchema = z.string().uuid().brand<"AgentTurnId">();
+export type AgentTurnId = z.infer<typeof agentTurnIdSchema>;
+
+export const agentInteractionIdSchema = z
+  .string()
+  .uuid()
+  .brand<"AgentInteractionId">();
+export type AgentInteractionId = z.infer<typeof agentInteractionIdSchema>;
+
+export const agentMcpServerIdSchema = z
+  .string()
+  .uuid()
+  .brand<"AgentMcpServerId">();
+export type AgentMcpServerId = z.infer<typeof agentMcpServerIdSchema>;
+
+export const agentHookIdSchema = z.string().uuid().brand<"AgentHookId">();
+export type AgentHookId = z.infer<typeof agentHookIdSchema>;
+
+export const agentTaskIdSchema = z.string().min(1).brand<"AgentTaskId">();
+export type AgentTaskId = z.infer<typeof agentTaskIdSchema>;
+
+export type JsonValue =
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
+export const jsonValueSchema: z.ZodType<JsonValue> = z.lazy(() =>
+  z.union([
+    z.string(),
+    z.number(),
+    z.boolean(),
+    z.null(),
+    z.array(jsonValueSchema),
+    z.record(z.string(), jsonValueSchema),
+  ]),
+);
+
+const lowerCasePreprocess = (value: unknown): unknown =>
+  typeof value === "string" ? value.toLowerCase() : value;
+
+export const agentRuntimeStatusSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum([
+    "idle",
+    "running",
+    "waiting",
+    "waiting_for_permission",
+    "waiting_for_answer",
+    "compacting",
+    "completed",
+    "aborted",
+    "stopped",
+    "failed",
+    "error",
+    "disposed",
+  ]),
+);
+export type AgentRuntimeStatus = z.infer<typeof agentRuntimeStatusSchema>;
+
+export const agentSessionStatusSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum([
+    "idle",
+    "running",
+    "waiting",
+    "waiting_for_permission",
+    "waiting_for_answer",
+    "completed",
+    "aborted",
+    "stopped",
+    "failed",
+    "error",
+  ]),
+);
+export type AgentSessionStatus = z.infer<typeof agentSessionStatusSchema>;
+
+export const agentPermissionModeSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["default", "accept_edits", "plan", "dont_ask", "bypass_permissions"]),
+);
+export type AgentPermissionMode = z.infer<typeof agentPermissionModeSchema>;
+
+export const agentInteractionTypeSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["permission", "question"]),
+);
+export type AgentInteractionType = z.infer<typeof agentInteractionTypeSchema>;
+
+export const agentInteractionStatusSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["pending", "answered", "rejected", "expired", "cancelled"]),
+);
+export type AgentInteractionStatus = z.infer<
+  typeof agentInteractionStatusSchema
+>;
+
+export const agentTaskStatusSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["pending", "in_progress", "completed", "cancelled", "failed"]),
+);
+export type AgentTaskStatus = z.infer<typeof agentTaskStatusSchema>;
+
+export const agentCapabilitiesSchema = z.object({
+  canRun: z.boolean(),
+  canManage: z.boolean(),
+  readOnly: z.boolean(),
+});
+export type AgentCapabilities = z.infer<typeof agentCapabilitiesSchema>;
+
+export const agentPermissionDecisionSchema = z.enum([
+  "allow",
+  "deny",
+  "allowAlways",
+]);
+export type AgentPermissionDecision = z.infer<
+  typeof agentPermissionDecisionSchema
+>;
+
+export const agentQuestionOptionSchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  description: z.string().optional(),
+});
+export type AgentQuestionOption = z.infer<typeof agentQuestionOptionSchema>;
+
+export const agentQuestionSchema = z.object({
+  id: z.string().min(1),
+  prompt: z.string().min(1),
+  multiSelect: z.boolean(),
+  options: z.array(agentQuestionOptionSchema),
+  allowNotes: z.boolean().optional(),
+});
+export type AgentQuestion = z.infer<typeof agentQuestionSchema>;
+
+export const agentQuestionAnswerSchema = z.object({
+  questionId: z.string().min(1),
+  selectedOptionIds: z.array(z.string().min(1)),
+  notes: z.string().optional(),
+});
+export type AgentQuestionAnswer = z.infer<typeof agentQuestionAnswerSchema>;
+
+export const agentCommandSourceSchema = z.enum(["builtin", "user", "skill"]);
+export type AgentCommandSource = z.infer<typeof agentCommandSourceSchema>;
+
+export const agentCommandTypeSchema = z.enum([
+  "local",
+  "prompt",
+  "skill_fork",
+  "local_ui",
+]);
+export type AgentCommandType = z.infer<typeof agentCommandTypeSchema>;
+
+export const agentCommandSchema = z.object({
+  name: z.string().min(1),
+  description: z.string().optional(),
+  source: agentCommandSourceSchema,
+  commandType: agentCommandTypeSchema.optional(),
+  argumentHint: z.string().optional(),
+});
+export type AgentCommand = z.infer<typeof agentCommandSchema>;
+
+export const agentUsageSchema = z.object({
+  inputTokens: nonNegativeIntSchema.optional(),
+  outputTokens: nonNegativeIntSchema.optional(),
+  totalTokens: nonNegativeIntSchema.optional(),
+  cacheReadTokens: nonNegativeIntSchema.optional(),
+  cacheCreationTokens: nonNegativeIntSchema.optional(),
+  contextTokens: nonNegativeIntSchema.optional(),
+  contextLimit: nonNegativeIntSchema.optional(),
+});
+export type AgentUsage = z.infer<typeof agentUsageSchema>;
+
+export const agentFileChangeTypeSchema = z.enum([
+  "created",
+  "updated",
+  "deleted",
+  "renamed",
+]);
+export type AgentFileChangeType = z.infer<typeof agentFileChangeTypeSchema>;
+
+export const agentFileChangeSchema = z.object({
+  path: z.string().min(1),
+  changeType: agentFileChangeTypeSchema,
+  hash: z.string().optional(),
+});
+export type AgentFileChange = z.infer<typeof agentFileChangeSchema>;
+
+export const agentMcpTransportSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["stdio", "http", "sse"]),
+);
+export type AgentMcpTransport = z.infer<typeof agentMcpTransportSchema>;
+
+export const agentMcpStatusSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["disconnected", "connecting", "connected", "error"]),
+);
+export type AgentMcpStatus = z.infer<typeof agentMcpStatusSchema>;
+
+export const agentMaskedSecretSchema = z.object({
+  key: z.string().min(1),
+  hasValue: z.boolean(),
+});
+export type AgentMaskedSecret = z.infer<typeof agentMaskedSecretSchema>;
+
+export const agentMcpServerSchema = z.object({
+  id: agentMcpServerIdSchema,
+  name: z.string().min(1),
+  transport: agentMcpTransportSchema,
+  command: z.string().nullable().optional(),
+  args: z.array(z.string()).nullable().optional(),
+  url: z.string().nullable().optional(),
+  env: z.array(agentMaskedSecretSchema),
+  headers: z.array(agentMaskedSecretSchema),
+  enabled: z.boolean(),
+  status: agentMcpStatusSchema,
+  statusMessage: z.string().nullable().optional(),
+  toolCount: nonNegativeIntSchema.optional(),
+  lastCheckedAt: isoTimestampSchema.optional(),
+});
+export type AgentMcpServer = z.infer<typeof agentMcpServerSchema>;
+
+export const agentMcpSecretMutationSchema = z
+  .object({
+    key: z.string().min(1),
+    action: z.enum(["set", "keep", "remove"]),
+    value: z.string().optional(),
+  })
+  .refine((entry) => entry.action !== "set" || entry.value !== undefined, {
+    message: "value is required when action is set",
+    path: ["value"],
+  });
+export type AgentMcpSecretMutation = z.infer<
+  typeof agentMcpSecretMutationSchema
+>;
+
+const agentMcpNameSchema = z.string().min(1).max(128);
+const agentMcpUrlSchema = z.string().url().max(2048);
+
+export const agentMcpCreateRequestSchema = z.discriminatedUnion("transport", [
+  z.object({
+    transport: z.literal("stdio"),
+    name: agentMcpNameSchema,
+    command: z.string().min(1).max(1024),
+    args: z.array(z.string()).optional(),
+    env: z.array(agentMcpSecretMutationSchema).optional(),
+    enabled: z.boolean().optional(),
+  }),
+  z.object({
+    transport: z.literal("http"),
+    name: agentMcpNameSchema,
+    url: agentMcpUrlSchema,
+    headers: z.array(agentMcpSecretMutationSchema).optional(),
+    enabled: z.boolean().optional(),
+  }),
+  z.object({
+    transport: z.literal("sse"),
+    name: agentMcpNameSchema,
+    url: agentMcpUrlSchema,
+    headers: z.array(agentMcpSecretMutationSchema).optional(),
+    enabled: z.boolean().optional(),
+  }),
+]);
+export type AgentMcpCreateRequest = z.infer<typeof agentMcpCreateRequestSchema>;
+
+export const agentMcpUpdateRequestSchema = z.object({
+  name: agentMcpNameSchema.optional(),
+  command: z.string().min(1).max(1024).nullable().optional(),
+  args: z.array(z.string()).nullable().optional(),
+  url: agentMcpUrlSchema.nullable().optional(),
+  env: z.array(agentMcpSecretMutationSchema).optional(),
+  headers: z.array(agentMcpSecretMutationSchema).optional(),
+  enabled: z.boolean().optional(),
+});
+export type AgentMcpUpdateRequest = z.infer<typeof agentMcpUpdateRequestSchema>;
+
+export const agentMcpTestResultSchema = z.object({
+  success: z.boolean(),
+  toolCount: nonNegativeIntSchema.optional(),
+  tools: z.array(z.string()).optional(),
+  error: z.string().nullable().optional(),
+  durationMs: nonNegativeIntSchema.optional(),
+});
+export type AgentMcpTestResult = z.infer<typeof agentMcpTestResultSchema>;
+
+export const agentSkillSourceSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["builtin", "project", "user", "plugin"]),
+);
+export type AgentSkillSource = z.infer<typeof agentSkillSourceSchema>;
+
+export const agentSkillSchema = z.object({
+  name: z.string().min(1),
+  description: z.string().optional(),
+  source: agentSkillSourceSchema.optional(),
+  slashCommand: z.string().optional(),
+  enabled: z.boolean().optional(),
+  active: z.boolean().optional(),
+  path: z.string().optional(),
+});
+export type AgentSkill = z.infer<typeof agentSkillSchema>;
+
+export const agentSkillInstallRequestSchema = z.object({
+  source: z.string().min(1),
+});
+export type AgentSkillInstallRequest = z.infer<
+  typeof agentSkillInstallRequestSchema
+>;
+
+export const agentHookSchema = z.object({
+  id: agentHookIdSchema,
+  event: z.string().min(1),
+  matcher: z.string().nullable().optional(),
+  command: z.string().min(1),
+  enabled: z.boolean(),
+  timeoutMs: positiveIntSchema.optional(),
+  createdAt: isoTimestampSchema.optional(),
+  updatedAt: isoTimestampSchema.optional(),
+});
+export type AgentHook = z.infer<typeof agentHookSchema>;
+
+export const agentHookCreateRequestSchema = z.object({
+  event: z.string().min(1),
+  matcher: z.string().optional(),
+  command: z.string().min(1),
+  enabled: z.boolean().optional(),
+  timeoutMs: positiveIntSchema.optional(),
+});
+export type AgentHookCreateRequest = z.infer<
+  typeof agentHookCreateRequestSchema
+>;
+
+export const agentHookUpdateRequestSchema = z.object({
+  event: z.string().min(1).optional(),
+  matcher: z.string().nullable().optional(),
+  command: z.string().min(1).optional(),
+  enabled: z.boolean().optional(),
+  timeoutMs: positiveIntSchema.optional(),
+});
+export type AgentHookUpdateRequest = z.infer<
+  typeof agentHookUpdateRequestSchema
+>;
+
+export const agentMemoryScopeSchema = z.preprocess(
+  lowerCasePreprocess,
+  z.enum(["global", "project", "session"]),
+);
+export type AgentMemoryScope = z.infer<typeof agentMemoryScopeSchema>;
+
+export const agentMemoryEntrySchema = z.object({
+  id: z.string().min(1),
+  scope: agentMemoryScopeSchema.optional(),
+  content: z.string(),
+  createdAt: isoTimestampSchema.optional(),
+});
+export type AgentMemoryEntry = z.infer<typeof agentMemoryEntrySchema>;
+
+export const agentMemorySummarySchema = z.object({
+  totalEntries: nonNegativeIntSchema,
+  instructions: z.string().nullable().optional(),
+  scopes: z.record(z.string(), nonNegativeIntSchema).optional(),
+});
+export type AgentMemorySummary = z.infer<typeof agentMemorySummarySchema>;
+
+export const agentMemorySchema = z.object({
+  summary: agentMemorySummarySchema,
+  entries: z.array(agentMemoryEntrySchema),
+});
+export type AgentMemory = z.infer<typeof agentMemorySchema>;
+
+export const agentMemoryDeleteRequestSchema = z.object({
+  id: z.string().min(1).optional(),
+});
+export type AgentMemoryDeleteRequest = z.infer<
+  typeof agentMemoryDeleteRequestSchema
+>;
+
+export const agentSessionSummarySchema = z.object({
+  id: agentSessionIdSchema,
+  status: agentSessionStatusSchema,
+  title: z.string().nullable().optional(),
+  lastSequence: agentSequenceSchema.optional(),
+  activeSkills: z.array(z.string()).optional(),
+  eventCount: nonNegativeIntSchema.optional(),
+  createdAt: isoTimestampSchema.optional(),
+  updatedAt: isoTimestampSchema.optional(),
+  lastActiveAt: isoTimestampSchema.optional(),
+  completedAt: isoTimestampSchema.optional(),
+});
+export type AgentSessionSummary = z.infer<typeof agentSessionSummarySchema>;
+
+export const agentSessionResumeResultSchema = z.object({
+  currentSessionId: agentSessionIdSchema,
+  runtimeStatus: agentRuntimeStatusSchema,
+  session: agentSessionSummarySchema,
+});
+export type AgentSessionResumeResult = z.infer<
+  typeof agentSessionResumeResultSchema
+>;
+
+export const agentWorkspaceSettingsSchema = z.object({
+  permissionMode: agentPermissionModeSchema,
+  sandboxEnabled: z.boolean(),
+  sandboxAutoAllow: z.boolean().optional(),
+  memoryEnabled: z.boolean(),
+  hooksEnabled: z.boolean(),
+  modelOverride: z.string().nullable().optional(),
+  thinkingLevel: z
+    .enum(["off", "minimal", "low", "medium", "high", "xhigh", "max"])
+    .nullable()
+    .optional(),
+});
+export type AgentWorkspaceSettings = z.infer<
+  typeof agentWorkspaceSettingsSchema
+>;
+
+export const agentSettingsUpdateRequestSchema = z.object({
+  permissionMode: agentPermissionModeSchema.optional(),
+  sandboxEnabled: z.boolean().optional(),
+  sandboxAutoAllow: z.boolean().optional(),
+  memoryEnabled: z.boolean().optional(),
+  hooksEnabled: z.boolean().optional(),
+  modelOverride: z.string().nullable().optional(),
+  thinkingLevel: z
+    .enum(["off", "minimal", "low", "medium", "high", "xhigh", "max"])
+    .nullable()
+    .optional(),
+});
+export type AgentSettingsUpdateRequest = z.infer<
+  typeof agentSettingsUpdateRequestSchema
+>;
+
+export const agentTeamMemberSchema = z.object({
+  name: z.string().min(1),
+  role: z.string().optional(),
+  agentType: z.string().optional(),
+  status: z.string().optional(),
+});
+export type AgentTeamMember = z.infer<typeof agentTeamMemberSchema>;
+
+export const agentTeamSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  members: z.array(agentTeamMemberSchema),
+  taskCount: nonNegativeIntSchema.optional(),
+  createdAt: isoTimestampSchema.optional(),
+});
+export type AgentTeam = z.infer<typeof agentTeamSchema>;
+
+export const agentTaskSchema = z.object({
+  id: agentTaskIdSchema,
+  title: z.string(),
+  description: z.string().optional(),
+  status: agentTaskStatusSchema,
+  assignee: z.string().nullable().optional(),
+  createdAt: isoTimestampSchema.optional(),
+  updatedAt: isoTimestampSchema.optional(),
+});
+export type AgentTask = z.infer<typeof agentTaskSchema>;
+
+export const agentTranscriptEventSchema = z.object({
+  sessionId: agentSessionIdSchema,
+  sequence: agentSequenceSchema,
+  turnId: agentTurnIdSchema.optional(),
+  kind: z.string().min(1),
+  payload: jsonValueSchema,
+  createdAt: isoTimestampSchema,
+});
+export type AgentTranscriptEvent = z.infer<typeof agentTranscriptEventSchema>;
+
+export const agentPendingInteractionSchema = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("permission"),
+    interactionId: agentInteractionIdSchema,
+    turnId: agentTurnIdSchema.optional(),
+    toolName: z.string().min(1),
+    args: jsonValueSchema,
+    reason: z.string().optional(),
+    createdAt: isoTimestampSchema.optional(),
+    expiresAt: isoTimestampSchema.optional(),
+  }),
+  z.object({
+    type: z.literal("question"),
+    interactionId: agentInteractionIdSchema,
+    turnId: agentTurnIdSchema.optional(),
+    questions: z.array(agentQuestionSchema),
+    createdAt: isoTimestampSchema.optional(),
+    expiresAt: isoTimestampSchema.optional(),
+  }),
+]);
+export type AgentPendingInteraction = z.infer<
+  typeof agentPendingInteractionSchema
+>;
+
+export const agentBootstrapSchema = z.object({
+  capabilities: agentCapabilitiesSchema,
+  runtimeStatus: agentRuntimeStatusSchema,
+  currentSessionId: agentSessionIdSchema.nullable(),
+  lastSequence: agentSequenceSchema,
+  settings: agentWorkspaceSettingsSchema,
+  commands: z.array(agentCommandSchema),
+  skills: z.array(agentSkillSchema),
+  mcpServers: z.array(agentMcpServerSchema),
+  hooks: z.array(agentHookSchema),
+  memory: agentMemorySchema,
+  sessions: z.array(agentSessionSummarySchema),
+  teams: z.array(agentTeamSchema),
+  tasks: z.array(agentTaskSchema),
+  pendingInteractions: z.array(agentPendingInteractionSchema),
+});
+export type AgentBootstrap = z.infer<typeof agentBootstrapSchema>;
+
+export const agentRuntimeActionSchema = z.enum([
+  "rebuild",
+  "dispose",
+  "reloadSkills",
+  "compact",
+  "clear",
+  "rewind",
+  "resume",
+]);
+export type AgentRuntimeAction = z.infer<typeof agentRuntimeActionSchema>;
+
+export const agentSelectedElementSchema = z.object({
+  selector: z.string().optional(),
+  tagName: z.string().optional(),
+  text: z.string().optional(),
+  attributes: z.record(z.string(), z.string()).optional(),
+});
+export type AgentSelectedElement = z.infer<typeof agentSelectedElementSchema>;
+
+export const agentPreviewErrorSchema = z.object({
+  message: z.string(),
+  stack: z.string().optional(),
+  source: z.string().optional(),
+});
+export type AgentPreviewError = z.infer<typeof agentPreviewErrorSchema>;
+
+export const agentPlanChoiceSchema = z.enum(["yolo", "manual", "feedback"]);
+export type AgentPlanChoice = z.infer<typeof agentPlanChoiceSchema>;
+
+export const agentRewindChoiceSchema = z.enum([
+  "code_and_conversation",
+  "conversation_only",
+  "code_only",
+]);
+export type AgentRewindChoice = z.infer<typeof agentRewindChoiceSchema>;
+
+const agentWireRequestIdSchema = z.string().min(1).max(128);
+const agentWireObjectSchema = z.record(z.string(), z.unknown());
+const agentWireRuntimeStatusSchema = z.enum([
+  "idle",
+  "running",
+  "waiting",
+  "stopped",
+  "error",
+]);
+
+const agentWirePermissionRequestSchema = z
+  .object({
+    toolName: z.string(),
+    args: z.unknown().optional(),
+    reason: z.string().optional(),
+    description: z.string().optional(),
+  })
+  .strict();
+
+const agentWireQuestionSchema = z
+  .object({
+    question: z.string(),
+    options: z.array(
+      z
+        .object({
+          label: z.string(),
+          description: z.string().optional(),
+        })
+        .strict(),
+    ),
+    multiSelect: z.boolean(),
+  })
+  .strict();
+
+const agentWireCommandCandidateSchema = z
+  .object({
+    name: z.string(),
+    description: z.string(),
+    aliases: z.array(z.string()),
+    type: z.string(),
+  })
+  .strict();
+
+export const agentPendingInteractionWireSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      type: z.literal("permission"),
+      interactionId: agentInteractionIdSchema,
+      sessionId: agentSessionIdSchema,
+      turnId: agentTurnIdSchema.optional(),
+      request: agentWirePermissionRequestSchema,
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("question"),
+      interactionId: agentInteractionIdSchema,
+      sessionId: agentSessionIdSchema,
+      turnId: agentTurnIdSchema.optional(),
+      questions: z.array(agentWireQuestionSchema),
+    })
+    .strict(),
+]);
+export type AgentPendingInteractionWire = z.infer<
+  typeof agentPendingInteractionWireSchema
+>;
+
+export const agentClientMessageSchema = z.discriminatedUnion("type", [
+  z
+    .object({
+      type: z.literal("hello"),
+      requestId: agentWireRequestIdSchema.optional(),
+      afterSequence: agentSequenceSchema.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("run"),
+      requestId: agentWireRequestIdSchema,
+      input: z.string().min(1).max(50_000),
+      selectedElement: agentWireObjectSchema.optional(),
+      previewError: z.string().max(20_000).optional(),
+      clientFileRevision: z.string().max(128).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("abort"),
+      requestId: agentWireRequestIdSchema,
+      turnId: agentTurnIdSchema.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("permission_response"),
+      requestId: agentWireRequestIdSchema,
+      interactionId: agentInteractionIdSchema,
+      decision: z.enum(["allow", "deny"]),
+      remember: z.boolean().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("question_response"),
+      requestId: agentWireRequestIdSchema,
+      interactionId: agentInteractionIdSchema,
+      answers: z.record(z.string(), z.union([z.string(), z.array(z.string())])),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("command_complete"),
+      requestId: agentWireRequestIdSchema,
+      commandId: agentWireRequestIdSchema,
+      exitCode: z.number().int(),
+      output: z.string().max(1_000_000),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("runtime_action"),
+      requestId: agentWireRequestIdSchema,
+      action: z.enum(["start", "stop", "restart", "install"]),
+      command: z.string().max(10_000).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("heartbeat"),
+      requestId: agentWireRequestIdSchema.optional(),
+      timestamp: z.number().int().nonnegative(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("background_shells"),
+      requestId: agentWireRequestIdSchema.optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("plan_approval_response"),
+      requestId: agentWireRequestIdSchema.optional(),
+      choice: z.enum(["yolo", "manual", "feedback"]),
+      feedback: z.string().max(20_000).optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("rewind_action"),
+      requestId: agentWireRequestIdSchema.optional(),
+      sha: z.string().regex(/^[a-f0-9]{7,64}$/u),
+      action: z.enum([
+        "code_and_conversation",
+        "conversation_only",
+        "code_only",
+      ]),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("file_complete_request"),
+      requestId: agentWireRequestIdSchema,
+      query: z.string().max(1024),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("image_upload"),
+      clientId: z.string().min(1).max(128),
+      name: z.string().min(1).max(256),
+      dataBase64: z.string().max(64 * 1024 * 1024),
+    })
+    .strict(),
+]);
+export type AgentClientMessage = z.input<typeof agentClientMessageSchema>;
+
+const agentWireTranscriptEventSchema = z
+  .object({
+    sessionId: agentSessionIdSchema,
+    sequence: agentSequenceSchema,
+    turnId: agentTurnIdSchema.optional(),
+    kind: z.string().min(1).max(128),
+    payload: z.unknown(),
+    createdAt: z.iso.datetime(),
+  })
+  .strict();
+
+const structuredAgentEventSchema = z
+  .object({
+    type: z.enum([
+      "agent_status",
+      "assistant_delta",
+      "assistant_message",
+      "tool_use",
+      "tool_result",
+      "usage",
+      "turn_complete",
+    ]),
+    sessionId: agentSessionIdSchema.optional(),
+    sequence: agentSequenceSchema.optional(),
+    turnId: agentTurnIdSchema.optional(),
+    payload: z.unknown(),
+  })
+  .strict();
+
+export const agentServerMessageSchema = z.union([
+  z
+    .object({
+      type: z.literal("ready"),
+      sessionId: agentSessionIdSchema,
+      highWatermark: agentSequenceSchema,
+      readOnly: z.boolean(),
+      permissionMode: z.string(),
+      runtimeStatus: agentWireRuntimeStatusSchema,
+      currentTurnId: agentTurnIdSchema.nullable(),
+      pendingInteractions: z.array(agentPendingInteractionWireSchema),
+      model: z.string().optional(),
+      thinkingLevel: z.string().optional(),
+      contextTokens: z.number().int().nonnegative().optional(),
+      contextWindow: z.number().int().nonnegative().optional(),
+      sandboxEnabled: z.boolean().optional(),
+      sandboxAutoAllow: z.boolean().optional(),
+      memoryEnabled: z.boolean().optional(),
+      hooksEnabled: z.boolean().optional(),
+      planApprovalPending: z.boolean().optional(),
+    })
+    .strict(),
+  z
+    .object({ type: z.literal("event"), event: agentWireTranscriptEventSchema })
+    .strict(),
+  z
+    .object({
+      type: z.literal("transcript_batch"),
+      sessionId: agentSessionIdSchema,
+      highWatermark: agentSequenceSchema,
+      complete: z.boolean(),
+      events: z.array(agentWireTranscriptEventSchema).max(1_000),
+    })
+    .strict(),
+  structuredAgentEventSchema,
+  z
+    .object({
+      type: z.literal("permission_request"),
+      interactionId: agentInteractionIdSchema,
+      sessionId: agentSessionIdSchema,
+      turnId: agentTurnIdSchema.optional(),
+      request: agentWirePermissionRequestSchema,
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("question_request"),
+      interactionId: agentInteractionIdSchema,
+      sessionId: agentSessionIdSchema,
+      turnId: agentTurnIdSchema.optional(),
+      questions: z.array(agentWireQuestionSchema),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("interaction_resolved"),
+      interactionId: agentInteractionIdSchema,
+      sessionId: agentSessionIdSchema,
+      outcome: z.enum([
+        "allowed",
+        "denied",
+        "answered",
+        "cancelled",
+        "expired",
+      ]),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("command_result"),
+      requestId: agentWireRequestIdSchema.optional(),
+      command: z.string(),
+      supported: z.boolean(),
+      result: z.unknown().optional(),
+      error: z.string().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("candidates"),
+      requestId: agentWireRequestIdSchema.optional(),
+      candidates: z.array(agentWireCommandCandidateSchema),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.enum(["skill", "subagent", "team", "task"]),
+      action: z.string(),
+      payload: z.unknown(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("runtime_status"),
+      status: agentWireRuntimeStatusSchema,
+      sessionId: agentSessionIdSchema.optional(),
+      turnId: agentTurnIdSchema.optional(),
+      detail: z.string().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("files_changed"),
+      paths: z.array(z.string()),
+      revision: z.string().optional(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("error"),
+      requestId: agentWireRequestIdSchema.optional(),
+      code: z.string(),
+      message: z.string(),
+      recoverable: z.boolean(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("heartbeat_ack"),
+      requestId: agentWireRequestIdSchema.optional(),
+      timestamp: z.number().int().nonnegative(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("plan_approval_request"),
+      planPath: z.string(),
+      planContent: z.string(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("model_list"),
+      status: z.enum(["loading", "ready", "empty", "error"]),
+      models: z.array(
+        z.object({ id: z.string(), name: z.string().nullable() }).strict(),
+      ),
+      current: z.string(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("thinking_form"),
+      current: z.string(),
+      levels: z.array(z.string()),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("rewind_list"),
+      snapshots: z.array(
+        z
+          .object({
+            sha: z.string(),
+            message: z.string(),
+            date: z.string(),
+            conversation: z.boolean(),
+          })
+          .strict(),
+      ),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("file_complete_response"),
+      requestId: agentWireRequestIdSchema,
+      matches: z.array(z.string()).max(50),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("image_saved"),
+      clientId: z.string(),
+      path: z.string(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("image_error"),
+      clientId: z.string(),
+      message: z.string(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("history"),
+      entries: z.array(z.string()).max(500),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("usage"),
+      inputTokens: z.number().int().nonnegative(),
+      outputTokens: z.number().int().nonnegative(),
+      contextTokens: z.number().int().nonnegative(),
+      contextWindow: z.number().int().nonnegative(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("tool_output"),
+      toolId: z.string(),
+      output: z.string(),
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("session_replaced"),
+      sessionId: agentSessionIdSchema,
+      highWatermark: agentSequenceSchema,
+    })
+    .strict(),
+  z
+    .object({
+      type: z.literal("permission_mode"),
+      mode: z.string(),
+    })
+    .strict(),
+]);
+export type AgentServerMessage = z.infer<typeof agentServerMessageSchema>;
+export type AgentWireTranscriptEvent = z.infer<
+  typeof agentWireTranscriptEventSchema
+>;

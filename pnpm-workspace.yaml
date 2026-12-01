@@ -1,0 +1,14 @@
+packages:
+  - server
+  - client
+
+allowBuilds:
+  "@prisma/engines": false
+  esbuild: false
+  isolated-vm: true
+  msw: false
+  node-pty: true
+  prisma: false
+  protobufjs: true
+
+minimumReleaseAge: 0
