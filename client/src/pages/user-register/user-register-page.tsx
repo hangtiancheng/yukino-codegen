@@ -38,7 +38,7 @@ export function UserRegisterPage(): ReactNode {
   return (
     <div className="relative flex min-h-[80vh] items-center justify-center px-4 py-10">
       <div
-        className="bg-grid-sage pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,black,transparent)]"
+        className="bg-grid-sage pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_60%_50%_at_50%_40%,black,transparent)]"
         aria-hidden="true"
       />
       <AuthCard

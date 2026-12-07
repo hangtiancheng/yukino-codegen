@@ -8,7 +8,7 @@ export function NotFoundPage(): ReactNode {
   return (
     <div className="relative mx-auto flex w-full max-w-2xl flex-col items-center px-4 py-20 text-center">
       <div
-        className="bg-grid-sage pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_55%_45%_at_50%_35%,black,transparent)]"
+        className="bg-grid-sage pointer-events-none absolute inset-0 mask-[radial-gradient(ellipse_55%_45%_at_50%_35%,black,transparent)]"
         aria-hidden="true"
       />
       <span className="border-primary/20 bg-primary/8 text-primary shadow-primary/10 relative mb-5 inline-flex size-14 items-center justify-center rounded-2xl border shadow-md">
