@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { BashTool, type LLMClient, type Message, type StreamEvent } from "@yukino.js/yukino";
@@ -7,7 +7,10 @@ import { type AgentSession, createAgentSession } from "@yukino.js/yukino/sdk";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AgentRuntime } from "../src/agent-runtime/agent-runtime.js";
 import { createGitRuntime } from "../src/agent-runtime/git-runtime.js";
-import type { AgentServerMessage } from "../src/agent-runtime/protocol.js";
+import {
+  type AgentServerMessage,
+  agentServerMessageSchema,
+} from "../src/agent-runtime/protocol.js";
 import type { AgentStores } from "../src/agent-runtime/stores.js";
 import type { AgentMcpServerModel } from "../src/generated/prisma/models/AgentMcpServer.js";
 import type { AgentWorkspaceModel } from "../src/generated/prisma/models/AgentWorkspace.js";
@@ -251,6 +254,27 @@ describe("codegen AgentSession integration", () => {
     expect(reply.mock.calls[1]?.[0]).toMatchObject({ clientId: "invalid", type: "image_error" });
   });
 
+  it("returns file completions for concurrent requests against the workspace", async () => {
+    const { runtime, workDir } = await fixture();
+    const reply = vi.fn<(message: AgentServerMessage) => void>();
+    await mkdir(join(workDir, "src"), { recursive: true });
+    await writeFile(join(workDir, "src", "main.ts"), "");
+    await writeFile(join(workDir, "README.md"), "");
+    await writeFile(join(workDir, ".hidden"), "");
+
+    await Promise.all([
+      runtime.sendFileCompletions(reply, "source", "main"),
+      runtime.sendFileCompletions(reply, "readme", "read"),
+    ]);
+    await runtime.sendFileCompletions(reply, "all", "");
+
+    expect(reply.mock.calls.map(([message]) => message)).toEqual([
+      { type: "file_complete_response", requestId: "source", matches: ["src/main.ts"] },
+      { type: "file_complete_response", requestId: "readme", matches: ["README.md"] },
+      { type: "file_complete_response", requestId: "all", matches: ["README.md", "src/main.ts"] },
+    ]);
+  });
+
   it("reloads MCP with SDK ownership and retains new servers after model replacement", async () => {
     const state = await fixture();
     await state.runtime.submit(input("Initialize"));
@@ -308,7 +332,7 @@ describe("codegen AgentSession integration", () => {
     expect(state.sdk()?.runtime.mcpManager).toBe(manager);
     await state.runtime.applyModel("next-model");
     expect(state.sdk()?.runtime.mcpManager?.connectedServers()).toContain("echo");
-    expect(state.sdk()?.runtime.registry.canInvoke("mcp__echo__echo", "codemode")).toBe(true);
+    expect(state.sdk()?.runtime.registry.canInvoke("mcp__echo__echo", "code-mode")).toBe(true);
     vi.mocked(state.stores.mcp.listEnabled).mockResolvedValue([]);
     expect(await state.runtime.reloadMcpServers()).toMatchObject({
       connected: 0,
@@ -348,6 +372,12 @@ describe("codegen AgentSession integration", () => {
     ]);
     const running = state.runtime.submit(input("Ask a question"));
     await vi.waitUntil(() => state.messages.some((message) => message.type === "question_request"));
+    const request = state.messages.find((message) => message.type === "question_request");
+    expect(agentServerMessageSchema.parse(request)).toMatchObject({
+      questions: [
+        { question: "Choose?", options: [{ label: "A" }, { label: "B" }], multiSelect: false },
+      ],
+    });
     await state.runtime.dispose();
     await running;
     expect(state.runtime.isBusy).toBe(false);

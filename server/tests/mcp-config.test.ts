@@ -1,3 +1,4 @@
+import { expandMcpServerConfigEnvironment } from "@yukino.js/yukino";
 import { describe, expect, it } from "vitest";
 import {
   mcpServerCreateSchema,
@@ -5,6 +6,7 @@ import {
   toMcpCreateData,
   toMcpUpdateData,
   toMcpVo,
+  toYukinoMcpConfig,
 } from "../src/agent-runtime/mcp-config.js";
 import { decryptStringMap } from "../src/agent-runtime/mcp-crypto.js";
 
@@ -222,5 +224,27 @@ describe("toMcpUpdateData", () => {
   it("omits keys entirely when undefined", () => {
     const data = toMcpUpdateData({ enabled: true });
     expect(data).toEqual({ enabled: true });
+  });
+});
+
+it("passes workspace MCP values literally and disables host environment inheritance", () => {
+  const commandArgs = ["$EXAMPLE"];
+  const input = mcpServerCreateSchema.parse({
+    name: "srv",
+    transport: "stdio",
+    command: "node",
+    args: commandArgs,
+    env: { EXAMPLE: "$literal" },
+  });
+  const config = toYukinoMcpConfig(makeRow(toMcpCreateData(7n, input)));
+  if (config === null) throw new Error("Missing SDK configuration");
+  expect(expandMcpServerConfigEnvironment(config, { EXAMPLE: "host", literal: "host" })).toEqual({
+    name: "srv",
+    transport: "stdio",
+    command: "node",
+    args: commandArgs,
+    env: { EXAMPLE: "$literal" },
+    expand_env: false,
+    inherit_env: false,
   });
 });

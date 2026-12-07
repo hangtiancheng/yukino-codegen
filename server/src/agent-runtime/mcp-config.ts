@@ -130,6 +130,8 @@ export const toYukinoMcpConfig = (row: AgentMcpServerModel): MCPServerConfig | n
   return {
     name: row.name,
     transport,
+    expand_env: false,
+    inherit_env: false,
     ...(row.command !== null && { command: row.command }),
     ...(Array.isArray(row.args) && { args: row.args as string[] }),
     ...(row.url !== null && { url: row.url }),

@@ -354,7 +354,8 @@ export class AgentRuntime {
   private userBashController: AbortController | null = null;
 
   /** @-mention completion cache (Remote parity: 30s TTL). */
-  private fileCache: { key: string; files: string[]; scannedAt: number } | null = null;
+  private fileCache: { files: string[]; scannedAt: number } | undefined;
+  private fileScan: Promise<string[]> | undefined;
   /** Last usage snapshot; feeds the ready payload between runs. */
   private lastUsage = { inputTokens: 0, outputTokens: 0 };
   /** Lazily created OS sandbox for /sandbox toggling (Remote parity). */
@@ -604,14 +605,19 @@ export class AgentRuntime {
   private readonly askUser: Asker = async (questions: Question[], signal?: AbortSignal) => {
     this.assertAcceptingTasks();
     const sessionId = this.sessionId;
+    const prompts = questions.map(({ question, options, multiSelect }) => ({
+      question,
+      options,
+      multiSelect,
+    }));
     const { answers, interactionId } = await this.broker.requestQuestions({
-      questions,
+      questions: prompts,
       sessionId,
       turnId: this.currentTurnId,
     });
     this.broadcast({
       interactionId,
-      questions,
+      questions: prompts,
       sessionId,
       type: "question_request",
       ...(this.currentTurnId !== null && { turnId: this.currentTurnId }),
@@ -1991,15 +1997,21 @@ export class AgentRuntime {
   }
 
   /** @-mention completion for the composer (Remote dropdown parity). */
-  sendFileCompletions(reply: ReplyFn, requestId: string, query: string): void {
-    const root = this.workDir;
+  async sendFileCompletions(reply: ReplyFn, requestId: string, query: string): Promise<void> {
     const cache = this.fileCache;
     let files: string[];
-    if (cache !== null && cache.key === root && Date.now() - cache.scannedAt < FILE_CACHE_TTL_MS) {
+    if (cache && Date.now() - cache.scannedAt < FILE_CACHE_TTL_MS) {
       files = cache.files;
     } else {
-      files = scanCwdFiles(root);
-      this.fileCache = { files, key: root, scannedAt: Date.now() };
+      this.fileScan ??= scanCwdFiles(this.workDir, undefined, this.lifetime.signal)
+        .then((matches) => {
+          this.fileCache = { files: matches, scannedAt: Date.now() };
+          return matches;
+        })
+        .finally(() => {
+          this.fileScan = undefined;
+        });
+      files = await this.fileScan.catch(() => []);
     }
     reply({
       matches: filterFileMatches(files, query),

@@ -310,7 +310,7 @@ export const registerAgentWs = (router: Hono<AppHonoEnv>, deps: AgentWsDeps): vo
           }
           case "file_complete_request": {
             const reply = connection;
-            runtime.sendFileCompletions(
+            await runtime.sendFileCompletions(
               (outbound) => reply.send(outbound),
               message.requestId,
               message.query,
