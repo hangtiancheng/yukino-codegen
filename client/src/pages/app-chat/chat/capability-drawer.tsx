@@ -147,13 +147,13 @@ function StatusLine({
 }): ReactNode {
   if (loading) {
     return (
-      <p className="text-muted-foreground flex items-center gap-2 text-sm">
+      <p className="flex items-center gap-2 text-sm text-muted-foreground">
         <Spinner aria-hidden="true" /> Loading…
       </p>
     );
   }
   if (error !== undefined)
-    return <p className="text-destructive text-sm">{error}</p>;
+    return <p className="text-sm text-destructive">{error}</p>;
   return null;
 }
 
@@ -172,7 +172,7 @@ function McpTab({
 
   if (!canManage) {
     return (
-      <p className="text-muted-foreground text-sm">
+      <p className="text-sm text-muted-foreground">
         Owner or admin access required.
       </p>
     );
@@ -235,11 +235,11 @@ function McpTab({
         {(data ?? []).map((server) => (
           <li
             key={server.id}
-            className="border-border rounded-lg border p-2.5 text-sm"
+            className="rounded-lg border border-border p-2.5 text-sm"
           >
             <div className="flex items-center gap-2">
               <span className="font-medium">{server.name}</span>
-              <span className="text-muted-foreground/70 text-[10px] uppercase">
+              <span className="text-[10px] text-muted-foreground/70 uppercase">
                 {server.transport}
               </span>
               <Badge
@@ -255,11 +255,11 @@ function McpTab({
                 {server.status.toLowerCase()}
               </Badge>
             </div>
-            <p className="text-muted-foreground mt-1 truncate font-mono text-xs">
+            <p className="mt-1 truncate font-mono text-xs text-muted-foreground">
               {server.command ?? server.url ?? ""}
             </p>
             {testResult[server.id] !== undefined ? (
-              <p className="text-muted-foreground mt-1 text-xs">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {testResult[server.id]}
               </p>
             ) : null}
@@ -285,7 +285,7 @@ function McpTab({
           </li>
         ))}
         {!loading && (data ?? []).length === 0 ? (
-          <li className="text-muted-foreground text-sm">
+          <li className="text-sm text-muted-foreground">
             No MCP servers configured.
           </li>
         ) : null}
@@ -345,7 +345,7 @@ function McpForm({
   };
 
   return (
-    <div className="border-border bg-muted/20 flex flex-col gap-2 rounded-lg border p-3">
+    <div className="flex flex-col gap-2 rounded-lg border border-border bg-muted/20 p-3">
       <Input
         placeholder="Name (letters, digits, . _ -)"
         value={name}
@@ -386,7 +386,7 @@ function McpForm({
       )}
       <div className="flex flex-col gap-1">
         <div className="flex items-center justify-between">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             {transport === "stdio" ? "Env" : "Headers"} (secret)
           </span>
           <Button
@@ -432,7 +432,7 @@ function McpForm({
         ))}
       </div>
       {error !== undefined ? (
-        <p className="text-destructive text-xs">{error}</p>
+        <p className="text-xs text-destructive">{error}</p>
       ) : null}
       <div className="flex justify-end gap-1">
         <Button size="sm" variant="ghost" onClick={onDone}>
@@ -485,16 +485,16 @@ function SkillsTab({
         {(data ?? []).map((skill) => (
           <li
             key={skill.name}
-            className="border-border rounded-lg border p-2 text-sm"
+            className="rounded-lg border border-border p-2 text-sm"
           >
             <div className="flex items-center gap-2">
               <span className="font-mono font-medium">/{skill.name}</span>
-              <span className="text-muted-foreground/70 text-[10px] uppercase">
+              <span className="text-[10px] text-muted-foreground/70 uppercase">
                 {skill.mode}
               </span>
             </div>
             {skill.description.length > 0 ? (
-              <p className="text-muted-foreground mt-0.5 text-xs">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {skill.description}
               </p>
             ) : null}
@@ -542,7 +542,7 @@ function SettingsTab({
       {data !== undefined ? (
         <div className="flex flex-col gap-3">
           <Field>
-            <FieldLabel className="text-muted-foreground text-xs">
+            <FieldLabel className="text-xs text-muted-foreground">
               Permission mode
             </FieldLabel>
             <Select
@@ -638,13 +638,13 @@ function SessionsTab({
         {(data ?? []).map((session) => (
           <li
             key={session.id}
-            className="border-border rounded-lg border p-2 text-sm"
+            className="rounded-lg border border-border p-2 text-sm"
           >
             <div className="flex items-center gap-2">
               <span className="truncate font-mono text-xs">
                 {session.id.slice(0, 8)}
               </span>
-              <span className="text-muted-foreground/70 text-[10px] uppercase">
+              <span className="text-[10px] text-muted-foreground/70 uppercase">
                 {session.status.toLowerCase()}
               </span>
               {canManage ? (
@@ -706,23 +706,23 @@ function MemoryTab({
         {(data ?? []).map((file) => (
           <li
             key={file.path}
-            className="border-border rounded-lg border p-2 text-sm"
+            className="rounded-lg border border-border p-2 text-sm"
           >
             <div className="flex items-center gap-2">
               <span className="font-medium">{file.name}</span>
-              <span className="text-muted-foreground/70 text-[10px] uppercase">
+              <span className="text-[10px] text-muted-foreground/70 uppercase">
                 {file.type}
               </span>
             </div>
             {file.description.length > 0 ? (
-              <p className="text-muted-foreground mt-0.5 text-xs">
+              <p className="mt-0.5 text-xs text-muted-foreground">
                 {file.description}
               </p>
             ) : null}
           </li>
         ))}
         {!loading && (data ?? []).length === 0 ? (
-          <li className="text-muted-foreground text-sm">No memory files.</li>
+          <li className="text-sm text-muted-foreground">No memory files.</li>
         ) : null}
       </ul>
     </div>

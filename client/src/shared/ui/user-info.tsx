@@ -28,12 +28,12 @@ export function UserInfo({
     <div className="inline-flex min-w-0 items-center gap-2">
       <Avatar size={avatarSize[size]}>
         {user?.userAvatar ? <AvatarImage src={user.userAvatar} alt="" /> : null}
-        <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+        <AvatarFallback className="bg-primary/10 font-semibold text-primary">
           {fallback}
         </AvatarFallback>
       </Avatar>
       {showName ? (
-        <span className="text-foreground truncate text-sm font-medium">
+        <span className="truncate text-sm font-medium text-foreground">
           {name}
         </span>
       ) : null}

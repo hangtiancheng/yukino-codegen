@@ -365,9 +365,9 @@ export function AgentComposer({
   };
 
   return (
-    <section className="border-border/80 bg-background focus-within:border-primary/40 focus-within:shadow-glow relative rounded-xl border p-2.5 shadow-sm transition-[border-color,box-shadow]">
+    <section className="relative rounded-xl border border-border/80 bg-background p-2.5 shadow-sm transition-[border-color,box-shadow] focus-within:border-primary/40 focus-within:shadow-glow">
       {slashOpen ? (
-        <div className="border-border bg-popover shadow-pop absolute bottom-full left-2.5 mb-2 max-h-72 w-[min(28rem,calc(100%-1.25rem))] overflow-auto rounded-xl border p-1">
+        <div className="absolute bottom-full left-2.5 mb-2 max-h-72 w-[min(28rem,calc(100%-1.25rem))] overflow-auto rounded-xl border border-border bg-popover p-1 shadow-pop">
           {matches.map((candidate, index) => (
             <button
               key={candidate.name}
@@ -384,12 +384,12 @@ export function AgentComposer({
             >
               <span className="flex items-center gap-2 text-sm font-medium">
                 /{candidate.name}
-                <span className="text-muted-foreground/70 text-[10px] font-normal uppercase">
+                <span className="text-[10px] font-normal text-muted-foreground/70 uppercase">
                   {candidate.type}
                 </span>
               </span>
               {candidate.description.length > 0 && (
-                <span className="text-muted-foreground truncate text-xs">
+                <span className="truncate text-xs text-muted-foreground">
                   {candidate.description}
                 </span>
               )}
@@ -399,7 +399,7 @@ export function AgentComposer({
       ) : null}
 
       {atOpen && atMatches.length > 0 ? (
-        <div className="border-border bg-popover shadow-pop absolute bottom-full left-2.5 mb-2 max-h-64 w-[min(28rem,calc(100%-1.25rem))] overflow-auto rounded-xl border p-1">
+        <div className="absolute bottom-full left-2.5 mb-2 max-h-64 w-[min(28rem,calc(100%-1.25rem))] overflow-auto rounded-xl border border-border bg-popover p-1 shadow-pop">
           {atMatches.map((match, index) => (
             <button
               key={match}
@@ -418,7 +418,7 @@ export function AgentComposer({
       ) : null}
 
       {selectedElementLabel !== undefined ? (
-        <div className="bg-primary/10 text-primary mb-2 flex items-center gap-2 rounded-lg px-2.5 py-1 text-xs">
+        <div className="mb-2 flex items-center gap-2 rounded-lg bg-primary/10 px-2.5 py-1 text-xs text-primary">
           <span className="truncate">
             Element attached: {selectedElementLabel}
           </span>
@@ -426,7 +426,7 @@ export function AgentComposer({
             variant="ghost"
             size="icon-xs"
             onClick={onClearSelectedElement}
-            className="hover:text-primary/70 ml-auto hover:bg-transparent"
+            className="ml-auto hover:bg-transparent hover:text-primary/70"
             aria-label="Clear selected element"
           >
             <X />
@@ -439,7 +439,7 @@ export function AgentComposer({
           {steering.map((text) => (
             <span
               key={`steer-${text}`}
-              className="bg-primary/10 text-primary max-w-56 truncate rounded-full px-2 py-0.5 text-[11px]"
+              className="max-w-56 truncate rounded-full bg-primary/10 px-2 py-0.5 text-[11px] text-primary"
               title={text}
             >
               steering: {text}
@@ -448,7 +448,7 @@ export function AgentComposer({
           {followUps.map((text) => (
             <span
               key={`follow-${text}`}
-              className="bg-muted text-muted-foreground max-w-56 truncate rounded-full px-2 py-0.5 text-[11px]"
+              className="max-w-56 truncate rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground"
               title={text}
             >
               queued: {text}
@@ -457,7 +457,7 @@ export function AgentComposer({
           {uploads.map((upload) => (
             <span
               key={upload.clientId}
-              className="bg-muted text-muted-foreground max-w-56 truncate rounded-full px-2 py-0.5 text-[11px]"
+              className="max-w-56 truncate rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground"
             >
               uploading {upload.name}…
             </span>

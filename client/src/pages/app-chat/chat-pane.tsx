@@ -152,7 +152,7 @@ export function ChatPane({
   return (
     <section
       className={cn(
-        "border-border/80 bg-card shadow-soft flex min-h-0 flex-col overflow-hidden rounded-xl border",
+        "flex min-h-0 flex-col overflow-hidden rounded-xl border border-border/80 bg-card shadow-soft",
         className,
       )}
     >
@@ -169,7 +169,7 @@ export function ChatPane({
         onOpenActivity={() => setActivityOpen((open) => !open)}
       />
       {activityOpen ? (
-        <div className="border-border/70 max-h-64 shrink-0 overflow-hidden border-b">
+        <div className="max-h-64 shrink-0 overflow-hidden border-b border-border/70">
           <ActivityPanel
             activity={state.activity}
             onClose={() => setActivityOpen(false)}
@@ -184,25 +184,25 @@ export function ChatPane({
         replaying={state.replaying}
       />
       {lastCommand !== undefined ? (
-        <div className="border-border/70 bg-muted/20 border-t px-3 py-1.5 text-xs">
+        <div className="border-t border-border/70 bg-muted/20 px-3 py-1.5 text-xs">
           <span className="font-mono font-medium">/{lastCommand.command}</span>
           {lastCommand.error !== undefined ? (
-            <span className="text-destructive ml-2">{lastCommand.error}</span>
+            <span className="ml-2 text-destructive">{lastCommand.error}</span>
           ) : lastCommand.result !== undefined ? (
-            <pre className="text-muted-foreground mt-1 max-h-40 overflow-auto whitespace-pre-wrap">
+            <pre className="mt-1 max-h-40 overflow-auto whitespace-pre-wrap text-muted-foreground">
               {JSON.stringify(lastCommand.result, null, 2)}
             </pre>
           ) : (
-            <span className="text-muted-foreground ml-2">ok</span>
+            <span className="ml-2 text-muted-foreground">ok</span>
           )}
         </div>
       ) : null}
       {state.errors.length > 0 ? (
-        <div className="border-border/70 space-y-1 border-t px-3 py-1.5">
+        <div className="space-y-1 border-t border-border/70 px-3 py-1.5">
           {state.errors.slice(-3).map((error) => (
             <div
               key={error.id}
-              className="text-destructive flex items-center gap-2 text-xs"
+              className="flex items-center gap-2 text-xs text-destructive"
             >
               <AlertTriangle className="size-3.5 shrink-0" aria-hidden="true" />
               <span className="min-w-0 flex-1 truncate">{error.message}</span>
@@ -220,7 +220,7 @@ export function ChatPane({
           ))}
         </div>
       ) : null}
-      <div className="border-border/70 border-t p-2.5">
+      <div className="border-t border-border/70 p-2.5">
         <AgentComposer
           value={input}
           onChange={setInput}

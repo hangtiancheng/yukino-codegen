@@ -51,7 +51,7 @@ function userColumns(
             {user.userAvatar ? (
               <AvatarImage src={user.userAvatar} alt="" />
             ) : null}
-            <AvatarFallback className="bg-primary/10 text-primary font-semibold">
+            <AvatarFallback className="bg-primary/10 font-semibold text-primary">
               {(user.username ?? user.userAccount)
                 .trim()
                 .charAt(0)
@@ -59,10 +59,10 @@ function userColumns(
             </AvatarFallback>
           </Avatar>
           <div>
-            <p className="text-foreground font-medium">
+            <p className="font-medium text-foreground">
               {formatNullable(user.username)}
             </p>
-            <p className="text-muted-foreground max-w-48 truncate text-xs">
+            <p className="max-w-48 truncate text-xs text-muted-foreground">
               {formatNullable(user.userProfile)}
             </p>
           </div>

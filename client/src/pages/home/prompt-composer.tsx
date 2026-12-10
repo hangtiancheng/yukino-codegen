@@ -30,7 +30,7 @@ export function PromptComposer({
     <section className="mx-auto w-full">
       <div
         className={cn(
-          "border-border/80 bg-card shadow-card focus-within:border-primary/40 focus-within:shadow-glow rounded-2xl border transition-[border-color,box-shadow] duration-200",
+          "rounded-2xl border border-border/80 bg-card shadow-card transition-[border-color,box-shadow] duration-200 focus-within:border-primary/40 focus-within:shadow-glow",
         )}
       >
         <textarea
@@ -40,11 +40,11 @@ export function PromptComposer({
           placeholder="Describe the app you want to generate…"
           rows={5}
           maxLength={MAX_LENGTH}
-          className="placeholder:text-muted-foreground/70 w-full resize-none bg-transparent px-4 pt-3.5 text-[15px] leading-relaxed outline-none"
+          className="w-full resize-none bg-transparent px-4 pt-3.5 text-[15px] leading-relaxed outline-none placeholder:text-muted-foreground/70"
           aria-label="App description"
         />
         <div className="flex items-center justify-between gap-3 px-3 pb-3">
-          <p className="text-muted-foreground/70 px-1 text-[11px] tabular-nums">
+          <p className="px-1 text-[11px] text-muted-foreground/70 tabular-nums">
             {prompt.length > 0 ? (
               <>
                 {prompt.length.toLocaleString()} / {MAX_LENGTH.toLocaleString()}
@@ -65,8 +65,8 @@ export function PromptComposer({
         </div>
       </div>
       <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-        <span className="text-muted-foreground/80 mr-0.5 inline-flex items-center gap-1 text-[11px] font-medium tracking-wide uppercase">
-          <Sparkles className="text-primary/70 size-3" aria-hidden="true" />
+        <span className="mr-0.5 inline-flex items-center gap-1 text-[11px] font-medium tracking-wide text-muted-foreground/80 uppercase">
+          <Sparkles className="size-3 text-primary/70" aria-hidden="true" />
           Try
         </span>
         {quickPrompts.map((item) => (
@@ -74,7 +74,7 @@ export function PromptComposer({
             key={item.label}
             type="button"
             onClick={() => onPromptChange(item.prompt)}
-            className="border-border/80 bg-card/60 text-muted-foreground hover:border-primary/40 hover:bg-primary/5 hover:text-primary rounded-full border px-3 py-1 text-xs font-medium shadow-sm backdrop-blur transition-colors"
+            className="rounded-full border border-border/80 bg-card/60 px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm backdrop-blur transition-colors hover:border-primary/40 hover:bg-primary/5 hover:text-primary"
           >
             {item.label}
           </button>

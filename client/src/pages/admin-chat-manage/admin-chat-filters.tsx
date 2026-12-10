@@ -33,7 +33,7 @@ export function AdminChatFilters({
 }: AdminChatFiltersProps): ReactNode {
   return (
     <form
-      className="border-border/80 bg-card shadow-soft grid gap-3.5 rounded-xl border p-3.5 md:grid-cols-4"
+      className="grid gap-3.5 rounded-xl border border-border/80 bg-card p-3.5 shadow-soft md:grid-cols-4"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit();
@@ -60,7 +60,7 @@ export function AdminChatFilters({
           onChange({ ...values, message: event.target.value })
         }
       />
-      <div className="text-foreground flex flex-col gap-1.5 text-sm font-medium">
+      <div className="flex flex-col gap-1.5 text-sm font-medium text-foreground">
         Message type
         <Select
           items={MESSAGE_TYPE_ITEMS}

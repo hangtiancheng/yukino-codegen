@@ -49,7 +49,7 @@ export function UserRegisterPage(): ReactNode {
             Already have an account?{" "}
             <Link
               to="/user/login"
-              className="text-primary font-medium hover:underline"
+              className="font-medium text-primary hover:underline"
             >
               Login
             </Link>

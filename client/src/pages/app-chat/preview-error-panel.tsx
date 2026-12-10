@@ -20,16 +20,16 @@ export function PreviewErrorPanel({
 }: PreviewErrorPanelProps): ReactNode {
   if (error === undefined) return null;
   return (
-    <aside className="border-destructive/30 bg-destructive/5 shadow-soft rounded-xl border p-3">
+    <aside className="rounded-xl border border-destructive/30 bg-destructive/5 p-3 shadow-soft">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-destructive flex items-center gap-2 text-sm font-semibold">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-destructive">
             <AlertTriangle className="size-4" aria-hidden="true" />
             Preview Error
           </h2>
-          <p className="text-foreground mt-2 text-sm">{error.message}</p>
+          <p className="mt-2 text-sm text-foreground">{error.message}</p>
           {error.stack !== undefined ? (
-            <pre className="text-muted-foreground mt-2 max-h-24 overflow-auto text-xs whitespace-pre-wrap">
+            <pre className="mt-2 max-h-24 overflow-auto text-xs whitespace-pre-wrap text-muted-foreground">
               {error.stack}
             </pre>
           ) : null}

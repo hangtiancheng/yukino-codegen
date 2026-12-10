@@ -34,18 +34,18 @@ export function PreviewPanel({
   status,
 }: PreviewPanelProps): ReactNode {
   return (
-    <section className="border-border/80 bg-card shadow-soft flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border">
-      <header className="border-border/70 bg-muted/25 flex items-center justify-between gap-3 border-b px-3 py-2">
+    <section className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-xl border border-border/80 bg-card shadow-soft">
+      <header className="flex items-center justify-between gap-3 border-b border-border/70 bg-muted/25 px-3 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <span
-            className="bg-primary/12 text-primary grid size-6 shrink-0 place-items-center rounded-md"
+            className="grid size-6 shrink-0 place-items-center rounded-md bg-primary/12 text-primary"
             aria-hidden="true"
           >
             <Eye className="size-3.5" />
           </span>
           <div className="min-w-0">
             <h2 className="text-[13px] leading-tight font-semibold">Preview</h2>
-            <p className="text-muted-foreground truncate text-[11px]">
+            <p className="truncate text-[11px] text-muted-foreground">
               {generating && status === "idle"
                 ? "Generation is in progress."
                 : getPreviewStatusMessage(status)}
@@ -81,21 +81,21 @@ export function PreviewPanel({
         </div>
       </header>
       {previewUrl !== undefined && status === "failed" ? (
-        <div className="border-destructive/30 bg-destructive/10 border-b p-3 text-sm">
+        <div className="border-b border-destructive/30 bg-destructive/10 p-3 text-sm">
           <p className="text-destructive">
             {error ?? "Build failed. Showing the last successful build."}
           </p>
           {logs.length > 0 ? <AnsiLogView logs={logs} /> : null}
         </div>
       ) : null}
-      <div className="bg-secondary/30 min-h-0 flex-1">
+      <div className="min-h-0 flex-1 bg-secondary/30">
         {previewUrl !== undefined ? (
           <iframe
             ref={iframeRef}
             title="Generated app preview"
             src={previewUrl}
             onLoad={onIframeLoad}
-            className="bg-card h-full w-full"
+            className="h-full w-full bg-card"
             sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-modals"
           />
         ) : (
@@ -125,7 +125,7 @@ function PreviewPlaceholder({
   if (status === "failed") {
     return (
       <div className="flex h-full flex-col justify-center gap-3 p-6 text-sm">
-        <p className="text-destructive font-medium">
+        <p className="font-medium text-destructive">
           {error ?? "Preview failed to start."}
         </p>
         {logs.length > 0 ? <AnsiLogView logs={logs} /> : null}
@@ -143,14 +143,14 @@ function PreviewPlaceholder({
   }
   if (status !== "idle") {
     return (
-      <div className="text-muted-foreground flex h-full flex-col items-center justify-center gap-3 text-sm">
+      <div className="flex h-full flex-col items-center justify-center gap-3 text-sm text-muted-foreground">
         <Loader2 className="size-8 animate-spin" aria-hidden="true" />
         {getPreviewStatusMessage(status)}
       </div>
     );
   }
   return (
-    <div className="text-muted-foreground flex h-full items-center justify-center text-sm">
+    <div className="flex h-full items-center justify-center text-sm text-muted-foreground">
       No preview available yet.
     </div>
   );
@@ -159,7 +159,7 @@ function PreviewPlaceholder({
 function AnsiLogView({ logs }: { readonly logs: string }): ReactNode {
   const lines = useMemo(() => parseAnsiLines(logs), [logs]);
   return (
-    <pre className="bg-background max-h-56 overflow-auto rounded-lg border p-3 font-mono text-xs whitespace-pre-wrap">
+    <pre className="max-h-56 overflow-auto rounded-lg border bg-background p-3 font-mono text-xs whitespace-pre-wrap">
       {lines.map((spans, lineIndex) => (
         <div key={lineIndex}>
           {spans.length === 0

@@ -26,10 +26,10 @@ export function AuthCard({
   className,
 }: AuthCardProps): ReactNode {
   return (
-    <Card className={cn("fade-rise shadow-card w-full max-w-sm", className)}>
+    <Card className={cn("fade-rise w-full max-w-sm shadow-card", className)}>
       <CardHeader className="items-center justify-items-center gap-1.5 text-center">
         <span
-          className="from-primary to-primary/70 shadow-primary/25 mb-1 grid size-11 place-items-center rounded-xl bg-linear-to-br shadow-md"
+          className="mb-1 grid size-11 place-items-center rounded-xl bg-linear-to-br from-primary to-primary/70 shadow-md shadow-primary/25"
           aria-hidden="true"
         >
           <Sprout className="size-5.5 text-white" />
@@ -45,7 +45,7 @@ export function AuthCard({
       </CardHeader>
       <CardContent>{children}</CardContent>
       {footer ? (
-        <CardFooter className="text-muted-foreground justify-center text-[13px]">
+        <CardFooter className="justify-center text-[13px] text-muted-foreground">
           {footer}
         </CardFooter>
       ) : null}

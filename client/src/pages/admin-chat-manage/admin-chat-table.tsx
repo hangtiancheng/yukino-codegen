@@ -42,10 +42,10 @@ function chatColumns(
       header: "Message",
       render: (message) => (
         <details className="max-w-lg">
-          <summary className="text-foreground cursor-pointer truncate">
+          <summary className="cursor-pointer truncate text-foreground">
             {message.message}
           </summary>
-          <pre className="bg-secondary text-secondary-foreground mt-2 max-h-48 overflow-auto rounded-lg p-3 text-xs whitespace-pre-wrap">
+          <pre className="mt-2 max-h-48 overflow-auto rounded-lg bg-secondary p-3 text-xs whitespace-pre-wrap text-secondary-foreground">
             {message.message}
           </pre>
         </details>

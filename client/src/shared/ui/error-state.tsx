@@ -27,18 +27,18 @@ export function ErrorState({
     <Empty
       role="alert"
       className={cn(
-        "border-destructive/25 bg-destructive/[0.04] border",
+        "border border-destructive/25 bg-destructive/[0.04]",
         className,
       )}
     >
       <EmptyHeader>
         <EmptyMedia
           variant="icon"
-          className="border-destructive/15 bg-background text-destructive size-10 rounded-full border [&_svg]:size-5"
+          className="size-10 rounded-full border border-destructive/15 bg-background text-destructive [&_svg]:size-5"
         >
           <TriangleAlert />
         </EmptyMedia>
-        <EmptyTitle className="text-foreground text-base font-semibold">
+        <EmptyTitle className="text-base font-semibold text-foreground">
           {title}
         </EmptyTitle>
         {description ? (

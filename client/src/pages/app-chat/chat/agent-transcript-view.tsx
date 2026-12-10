@@ -53,7 +53,7 @@ function AvatarBubble({
           "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full shadow-sm",
           isUser
             ? "bg-primary text-primary-foreground"
-            : "bg-primary/12 text-primary ring-primary/15 ring-1",
+            : "bg-primary/12 text-primary ring-1 ring-primary/15",
         )}
       >
         {isUser ? (
@@ -66,8 +66,8 @@ function AvatarBubble({
         className={cn(
           "max-w-[min(42rem,calc(100%-2.5rem))] min-w-0 rounded-xl px-3 py-2 text-sm leading-relaxed",
           isUser
-            ? "bg-primary text-primary-foreground shadow-soft rounded-tr-sm"
-            : "bg-muted/50 ring-border/60 text-foreground rounded-tl-sm ring-1",
+            ? "rounded-tr-sm bg-primary text-primary-foreground shadow-soft"
+            : "rounded-tl-sm bg-muted/50 text-foreground ring-1 ring-border/60",
         )}
       >
         {children}
@@ -93,7 +93,7 @@ function ToolRow({
     result === undefined ? undefined : readString(result.payload, "output");
   const isBash = toolName === "Bash";
   return (
-    <div className="border-border/60 bg-muted/25 hover:border-border rounded-lg border transition-colors">
+    <div className="rounded-lg border border-border/60 bg-muted/25 transition-colors hover:border-border">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -111,25 +111,25 @@ function ToolRow({
         ) : (
           <Wrench className="size-3 shrink-0" aria-hidden="true" />
         )}
-        <span className="text-foreground font-medium">{toolName}</span>
+        <span className="font-medium text-foreground">{toolName}</span>
         {detail !== undefined && (
-          <span className="text-muted-foreground truncate">{detail}</span>
+          <span className="truncate text-muted-foreground">{detail}</span>
         )}
         <span className="ml-auto shrink-0">
           {running ? (
             <Spinner
-              className="text-muted-foreground size-3"
+              className="size-3 text-muted-foreground"
               aria-hidden="true"
             />
           ) : isError ? (
-            <X className="text-destructive size-3" aria-hidden="true" />
+            <X className="size-3 text-destructive" aria-hidden="true" />
           ) : (
-            <Check className="text-primary size-3" aria-hidden="true" />
+            <Check className="size-3 text-primary" aria-hidden="true" />
           )}
         </span>
       </button>
       {open && output !== undefined && output.length > 0 && (
-        <pre className="border-border/60 text-muted-foreground max-h-64 overflow-auto border-t px-2.5 py-2 font-mono text-[11px] whitespace-pre-wrap">
+        <pre className="max-h-64 overflow-auto border-t border-border/60 px-2.5 py-2 font-mono text-[11px] whitespace-pre-wrap text-muted-foreground">
           {output}
         </pre>
       )}
@@ -338,7 +338,7 @@ export function AgentTranscriptView({
       className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3.5 py-3.5"
     >
       {empty && !running ? (
-        <div className="text-muted-foreground flex h-full flex-col items-center justify-center gap-2 text-center text-sm">
+        <div className="flex h-full flex-col items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           <Bot className="size-8 opacity-40" aria-hidden="true" />
           <p>
             {replaying
@@ -366,7 +366,7 @@ export function AgentTranscriptView({
         </SystemNote>
       ) : null}
       {usage.input + usage.output > 0 ? (
-        <p className="text-muted-foreground/70 text-center text-[11px]">
+        <p className="text-center text-[11px] text-muted-foreground/70">
           {usage.input.toLocaleString()} in · {usage.output.toLocaleString()}{" "}
           out tokens
         </p>

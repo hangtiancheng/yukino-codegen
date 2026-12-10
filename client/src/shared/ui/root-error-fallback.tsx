@@ -10,13 +10,13 @@ export function RootErrorFallback({
   return (
     <div
       role="alert"
-      className="bg-background flex h-full w-full items-center justify-center p-8"
+      className="flex h-full w-full items-center justify-center bg-background p-8"
     >
-      <div className="border-border bg-card max-w-md rounded-lg border p-6 shadow-sm">
-        <h1 className="text-foreground mb-2 text-xl font-semibold">
+      <div className="max-w-md rounded-lg border border-border bg-card p-6 shadow-sm">
+        <h1 className="mb-2 text-xl font-semibold text-foreground">
           Something went wrong
         </h1>
-        <p className="text-muted-foreground text-sm">{error.message}</p>
+        <p className="text-sm text-muted-foreground">{error.message}</p>
       </div>
     </div>
   );

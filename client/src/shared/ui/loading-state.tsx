@@ -16,11 +16,11 @@ export function LoadingState({
       role="status"
       aria-live="polite"
       className={cn(
-        "text-muted-foreground flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-dashed text-sm",
+        "flex min-h-32 flex-col items-center justify-center gap-3 rounded-xl border border-dashed text-sm text-muted-foreground",
         className,
       )}
     >
-      <Spinner className="text-primary size-6" />
+      <Spinner className="size-6 text-primary" />
       <span>{label}</span>
     </div>
   );

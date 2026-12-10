@@ -18,15 +18,15 @@ export function PageContainer({
       {title ? (
         <header className="flex flex-wrap items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <h1 className="text-foreground flex items-center gap-2.5 text-xl font-semibold tracking-tight">
+            <h1 className="flex items-center gap-2.5 text-xl font-semibold tracking-tight text-foreground">
               <span
-                className="bg-primary/80 h-5 w-1 rounded-full"
+                className="h-5 w-1 rounded-full bg-primary/80"
                 aria-hidden="true"
               />
               {title}
             </h1>
             {description ? (
-              <p className="text-muted-foreground pl-3.5 text-sm">
+              <p className="pl-3.5 text-sm text-muted-foreground">
                 {description}
               </p>
             ) : null}

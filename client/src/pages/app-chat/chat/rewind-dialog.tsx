@@ -35,7 +35,7 @@ export function RewindDialog({
       <DialogContent className="sm:max-w-xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <History className="text-primary size-5" aria-hidden="true" />
+            <History className="size-5 text-primary" aria-hidden="true" />
             Rewind to a checkpoint
           </DialogTitle>
           <DialogDescription>
@@ -43,7 +43,7 @@ export function RewindDialog({
           </DialogDescription>
         </DialogHeader>
         {snapshots === undefined ? null : snapshots.length === 0 ? (
-          <p className="text-muted-foreground py-4 text-center text-sm">
+          <p className="py-4 text-center text-sm text-muted-foreground">
             No checkpoints yet.
           </p>
         ) : (
@@ -51,13 +51,13 @@ export function RewindDialog({
             {snapshots.map((snapshot) => (
               <div
                 key={snapshot.sha}
-                className="border-border/70 flex flex-wrap items-center gap-2 rounded-lg border p-2.5"
+                className="flex flex-wrap items-center gap-2 rounded-lg border border-border/70 p-2.5"
               >
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">
                     {snapshot.message}
                   </p>
-                  <p className="text-muted-foreground font-mono text-[11px]">
+                  <p className="font-mono text-[11px] text-muted-foreground">
                     {snapshot.sha.slice(0, 10)} · {snapshot.date}
                   </p>
                 </div>

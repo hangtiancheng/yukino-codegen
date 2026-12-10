@@ -89,7 +89,7 @@ export function AppChatWorkspace({ app }: { readonly app: AppVo }): ReactNode {
           >
             <span
               className={cn(
-                "bg-border group-hover:bg-primary/50 rounded-full transition-colors",
+                "rounded-full bg-border transition-colors group-hover:bg-primary/50",
                 stacked ? "h-1 w-16" : "h-16 w-1",
               )}
             />

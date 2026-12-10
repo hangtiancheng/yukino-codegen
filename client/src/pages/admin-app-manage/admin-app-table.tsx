@@ -45,8 +45,8 @@ function appColumns(
       header: "App",
       render: (app) => (
         <div>
-          <p className="text-foreground font-medium">{app.appName}</p>
-          <p className="text-muted-foreground max-w-64 truncate text-xs">
+          <p className="font-medium text-foreground">{app.appName}</p>
+          <p className="max-w-64 truncate text-xs text-muted-foreground">
             {app.initPrompt}
           </p>
         </div>
@@ -63,7 +63,7 @@ function appColumns(
             className="h-14 w-20 rounded object-cover"
           />
         ) : (
-          <div className="bg-secondary text-muted-foreground flex h-14 w-20 items-center justify-center rounded text-xs">
+          <div className="flex h-14 w-20 items-center justify-center rounded bg-secondary text-xs text-muted-foreground">
             No Cover
           </div>
         ),

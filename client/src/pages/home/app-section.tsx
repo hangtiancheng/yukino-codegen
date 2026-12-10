@@ -24,14 +24,14 @@ export function AppSection({
 }: AppSectionProps): ReactNode {
   return (
     <section className="grid gap-4">
-      <header className="border-border/70 flex items-end justify-between gap-4 border-b pb-3">
+      <header className="flex items-end justify-between gap-4 border-b border-border/70 pb-3">
         <div className="flex items-center gap-2.5">
           <span
-            className="bg-primary/70 h-4.5 w-1 rounded-full"
+            className="h-4.5 w-1 rounded-full bg-primary/70"
             aria-hidden="true"
           />
           <div>
-            <h2 className="text-foreground flex items-center gap-2 text-lg font-bold tracking-tight">
+            <h2 className="flex items-center gap-2 text-lg font-bold tracking-tight text-foreground">
               {title}
               {!loading && apps.length > 0 ? (
                 <Badge
@@ -42,7 +42,7 @@ export function AppSection({
                 </Badge>
               ) : null}
             </h2>
-            <p className="text-muted-foreground mt-0.5 pl-3.5 text-[13px]">
+            <p className="mt-0.5 pl-3.5 text-[13px] text-muted-foreground">
               {description}
             </p>
           </div>
@@ -88,8 +88,8 @@ function AppTile({
   onViewChat,
 }: AppTileProps): ReactNode {
   return (
-    <article className="group border-border/80 bg-card shadow-soft hover:border-primary/35 hover:shadow-glow overflow-hidden rounded-xl border transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5">
-      <div className="from-primary/12 via-background to-secondary/70 relative flex h-36 items-center justify-center overflow-hidden bg-linear-to-br">
+    <article className="group overflow-hidden rounded-xl border border-border/80 bg-card shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-glow">
+      <div className="relative flex h-36 items-center justify-center overflow-hidden bg-linear-to-br from-primary/12 via-background to-secondary/70">
         <div
           className="bg-grid-sage absolute inset-0 mask-[radial-gradient(ellipse_70%_60%_at_50%_40%,black,transparent)] opacity-60"
           aria-hidden="true"
@@ -102,10 +102,10 @@ function AppTile({
           />
         ) : (
           <div className="relative flex flex-col items-center gap-2">
-            <span className="border-primary/20 bg-card/90 text-primary shadow-soft grid size-12 place-items-center rounded-xl border">
+            <span className="grid size-12 place-items-center rounded-xl border border-primary/20 bg-card/90 text-primary shadow-soft">
               <Sprout className="size-6" aria-hidden="true" />
             </span>
-            <span className="text-muted-foreground text-xs font-medium">
+            <span className="text-xs font-medium text-muted-foreground">
               Generated with Yukino Codegen
             </span>
           </div>
@@ -115,7 +115,7 @@ function AppTile({
             Featured
           </Badge>
         ) : null}
-        <div className="bg-foreground/40 absolute inset-0 flex items-center justify-center gap-2.5 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100">
+        <div className="absolute inset-0 flex items-center justify-center gap-2.5 bg-foreground/40 opacity-0 backdrop-blur-[2px] transition-opacity duration-200 group-hover:opacity-100">
           <Button
             size="sm"
             variant="outline"
@@ -133,10 +133,10 @@ function AppTile({
       <div className="flex items-center gap-2.5 px-3.5 py-3">
         <UserInfo user={app.user} showName={false} size="sm" />
         <div className="min-w-0 flex-1">
-          <h3 className="text-foreground truncate text-sm leading-tight font-semibold">
+          <h3 className="truncate text-sm leading-tight font-semibold text-foreground">
             {app.appName}
           </h3>
-          <p className="text-muted-foreground truncate text-xs">
+          <p className="truncate text-xs text-muted-foreground">
             {app.user?.userAccount ?? (featured ? "Official" : "Unknown User")}
           </p>
         </div>

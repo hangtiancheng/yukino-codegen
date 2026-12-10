@@ -17,7 +17,7 @@ export function NavLink({ active, item, onNavigate }: NavLinkProps): ReactNode {
       className={cn(
         "rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors",
         active
-          ? "bg-primary/10 text-primary font-semibold"
+          ? "bg-primary/10 font-semibold text-primary"
           : "text-muted-foreground hover:bg-muted hover:text-foreground",
       )}
     >

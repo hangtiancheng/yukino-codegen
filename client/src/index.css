@@ -84,7 +84,7 @@
     @apply h-full;
   }
   body {
-    @apply bg-background text-foreground font-sans antialiased [text-rendering:optimizeLegibility];
+    @apply bg-background font-sans text-foreground antialiased [text-rendering:optimizeLegibility];
   }
   ::selection {
     @apply bg-[oklch(0.85_0.06_150)] text-[oklch(0.25_0.03_155)];
@@ -137,7 +137,7 @@
 }
 
 .grow-line-path {
-  @apply [stroke-dasharray:320] animate-[grow-line_1.1s_cubic-bezier(0.22,1,0.36,1)_0.35s_both];
+  @apply animate-[grow-line_1.1s_cubic-bezier(0.22,1,0.36,1)_0.35s_both] [stroke-dasharray:320];
 }
 
 @keyframes fade-rise {
@@ -175,6 +175,6 @@
   .grow-line-path,
   .fade-rise,
   .animate-soft-pulse {
-    @apply animate-none transform-none opacity-100 [stroke-dashoffset:0];
+    @apply transform-none animate-none opacity-100 [stroke-dashoffset:0];
   }
 }

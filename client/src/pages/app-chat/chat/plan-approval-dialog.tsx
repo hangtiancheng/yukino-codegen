@@ -36,7 +36,7 @@ export function PlanApprovalDialog({
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <ClipboardCheck
-                  className="text-primary size-5"
+                  className="size-5 text-primary"
                   aria-hidden="true"
                 />
                 Approve the plan
@@ -47,7 +47,7 @@ export function PlanApprovalDialog({
                   : "The agent finished planning and is waiting for approval."}
               </DialogDescription>
             </DialogHeader>
-            <pre className="border-border bg-muted/40 text-muted-foreground max-h-72 overflow-auto rounded-lg border p-3 font-mono text-xs whitespace-pre-wrap">
+            <pre className="max-h-72 overflow-auto rounded-lg border border-border bg-muted/40 p-3 font-mono text-xs whitespace-pre-wrap text-muted-foreground">
               {request.planContent.length > 0
                 ? request.planContent
                 : "(plan file is empty)"}

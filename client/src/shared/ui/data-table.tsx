@@ -38,7 +38,7 @@ export function DataTable<TRecord>({
   return (
     <div
       className={cn(
-        "bg-card ring-foreground/10 shadow-soft overflow-hidden rounded-xl ring-1",
+        "overflow-hidden rounded-xl bg-card shadow-soft ring-1 ring-foreground/10",
         className,
       )}
     >
@@ -48,7 +48,7 @@ export function DataTable<TRecord>({
             {columns.map((column) => (
               <TableHead
                 key={column.key}
-                className="text-muted-foreground h-9 px-3 text-[11px] font-semibold tracking-wider uppercase"
+                className="h-9 px-3 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase"
               >
                 {column.header}
               </TableHead>

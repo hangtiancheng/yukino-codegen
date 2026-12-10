@@ -26,18 +26,18 @@ export function EmptyState({
   return (
     <Empty
       className={cn(
-        "border-primary/25 bg-primary/[0.03] border py-8",
+        "border border-primary/25 bg-primary/[0.03] py-8",
         className,
       )}
     >
       <EmptyHeader className="gap-1.5">
         <EmptyMedia
           variant="icon"
-          className="border-primary/15 bg-background text-primary size-9 rounded-xl border [&_svg]:size-4.5"
+          className="size-9 rounded-xl border border-primary/15 bg-background text-primary [&_svg]:size-4.5"
         >
           <Sprout />
         </EmptyMedia>
-        <EmptyTitle className="text-foreground text-[15px] font-semibold tracking-tight">
+        <EmptyTitle className="text-[15px] font-semibold tracking-tight text-foreground">
           {title}
         </EmptyTitle>
         {description ? (

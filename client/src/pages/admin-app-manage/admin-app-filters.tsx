@@ -17,7 +17,7 @@ export function AdminAppFilters({
 }: AdminAppFiltersProps): ReactNode {
   return (
     <form
-      className="border-border/80 bg-card shadow-soft grid gap-3.5 rounded-xl border p-3.5 md:grid-cols-3"
+      className="grid gap-3.5 rounded-xl border border-border/80 bg-card p-3.5 shadow-soft md:grid-cols-3"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit();

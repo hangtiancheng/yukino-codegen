@@ -22,7 +22,7 @@ export function PaginationControls({
   return (
     <nav
       aria-label="Pagination"
-      className="border-border bg-card text-muted-foreground shadow-soft flex flex-col gap-2.5 rounded-xl border px-3.5 py-2.5 text-[13px] sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-2.5 rounded-xl border border-border bg-card px-3.5 py-2.5 text-[13px] text-muted-foreground shadow-soft sm:flex-row sm:items-center sm:justify-between"
     >
       <p>
         Page {pageNumber} of {Math.max(totalPage, 1)} · {totalRow} records ·{" "}

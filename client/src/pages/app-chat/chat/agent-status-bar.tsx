@@ -54,7 +54,7 @@ export function AgentStatusBar({
   const connected = connectionState === "connected";
   const busy = runtimeStatus === "running" || runtimeStatus === "waiting";
   return (
-    <div className="border-border/70 bg-muted/25 text-muted-foreground flex items-center gap-2.5 border-b px-3 py-1.5 text-[11px] font-medium">
+    <div className="flex items-center gap-2.5 border-b border-border/70 bg-muted/25 px-3 py-1.5 text-[11px] font-medium text-muted-foreground">
       <span className="flex items-center gap-1.5">
         <span className="relative flex size-2" aria-hidden="true">
           {connected ? (
@@ -73,11 +73,11 @@ export function AgentStatusBar({
         </span>
         {CONNECTION_LABEL[connectionState]}
       </span>
-      <span className="bg-border/70 h-3 w-px" aria-hidden="true" />
+      <span className="h-3 w-px bg-border/70" aria-hidden="true" />
       <span
         className={cn(
           "flex items-center gap-1.5",
-          busy && "text-primary font-semibold",
+          busy && "font-semibold text-primary",
           runtimeStatus === "error" && "text-destructive",
         )}
       >
@@ -89,7 +89,7 @@ export function AgentStatusBar({
         </span>
       ) : null}
       {thinkingLevel !== undefined && thinkingLevel.length > 0 ? (
-        <span className="bg-muted hidden rounded-md px-1.5 py-0.5 text-[10px] capitalize md:inline">
+        <span className="hidden rounded-md bg-muted px-1.5 py-0.5 text-[10px] capitalize md:inline">
           {thinkingLevel}
         </span>
       ) : null}
@@ -102,7 +102,7 @@ export function AgentStatusBar({
         </span>
       ) : null}
       {permissionMode !== undefined ? (
-        <span className="bg-muted text-muted-foreground ml-auto rounded-md px-1.5 py-0.5 font-mono text-[10px] tracking-wide uppercase">
+        <span className="ml-auto rounded-md bg-muted px-1.5 py-0.5 font-mono text-[10px] tracking-wide text-muted-foreground uppercase">
           {permissionMode.replace(/_/g, " ").toLowerCase()}
         </span>
       ) : (

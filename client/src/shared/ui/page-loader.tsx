@@ -7,9 +7,9 @@ export function PageLoader(): ReactNode {
       role="status"
       aria-live="polite"
       aria-label="Loading"
-      className="text-muted-foreground flex min-h-[40vh] w-full flex-col items-center justify-center gap-2 text-sm"
+      className="flex min-h-[40vh] w-full flex-col items-center justify-center gap-2 text-sm text-muted-foreground"
     >
-      <Spinner className="text-primary size-5" />
+      <Spinner className="size-5 text-primary" />
       <span>Loading…</span>
     </div>
   );

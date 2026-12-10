@@ -45,14 +45,14 @@ export function PermissionDialog({
             <DialogHeader>
               <DialogTitle className="flex items-center gap-2">
                 <ShieldQuestion
-                  className="text-primary size-5"
+                  className="size-5 text-primary"
                   aria-hidden="true"
                 />
                 Permission required
               </DialogTitle>
               <DialogDescription>
                 The agent wants to run{" "}
-                <span className="text-foreground font-mono font-medium">
+                <span className="font-mono font-medium text-foreground">
                   {request.toolName}
                 </span>
                 {request.description !== undefined &&
@@ -62,12 +62,12 @@ export function PermissionDialog({
               </DialogDescription>
             </DialogHeader>
             {request.reason !== undefined && request.reason.length > 0 ? (
-              <p className="text-muted-foreground text-xs italic">
+              <p className="text-xs text-muted-foreground italic">
                 {request.reason}
               </p>
             ) : null}
             {args !== "{}" && args.length > 0 ? (
-              <pre className="border-border bg-muted/40 text-muted-foreground max-h-52 overflow-auto rounded-lg border p-2.5 font-mono text-xs whitespace-pre-wrap">
+              <pre className="max-h-52 overflow-auto rounded-lg border border-border bg-muted/40 p-2.5 font-mono text-xs whitespace-pre-wrap text-muted-foreground">
                 {args}
               </pre>
             ) : null}
@@ -180,7 +180,7 @@ export function AgentQuestionDialog({
                           <span className="font-medium">{option.label}</span>
                           {option.description !== undefined &&
                           option.description.length > 0 ? (
-                            <span className="text-muted-foreground text-xs">
+                            <span className="text-xs text-muted-foreground">
                               {option.description}
                             </span>
                           ) : null}

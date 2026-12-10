@@ -12,7 +12,7 @@ export function AppEditToolbar({
   onDownload,
 }: AppEditToolbarProps): ReactNode {
   return (
-    <section className="border-border/80 bg-primary/5 flex flex-wrap items-center gap-2.5 rounded-xl border px-3.5 py-2.5">
+    <section className="flex flex-wrap items-center gap-2.5 rounded-xl border border-border/80 bg-primary/5 px-3.5 py-2.5">
       <LoadingButton
         variant="secondary"
         size="sm"
@@ -22,7 +22,7 @@ export function AppEditToolbar({
         <Download className="size-4" aria-hidden="true" />
         Download Code
       </LoadingButton>
-      <p className="text-muted-foreground text-xs">
+      <p className="text-xs text-muted-foreground">
         Export the generated project as a zip archive.
       </p>
     </section>

@@ -86,7 +86,7 @@ export function GlobalHeader(): ReactNode {
   };
 
   return (
-    <header className="border-border/70 bg-background/80 supports-backdrop-filter:bg-background/70 sticky top-0 z-30 shrink-0 border-b backdrop-blur-xl">
+    <header className="sticky top-0 z-30 shrink-0 border-b border-border/70 bg-background/80 backdrop-blur-xl supports-backdrop-filter:bg-background/70">
       <div
         className={cn(
           "mx-auto flex h-13 w-full items-center justify-between gap-3 px-3 md:gap-4 md:px-4",
@@ -100,24 +100,24 @@ export function GlobalHeader(): ReactNode {
             className="group flex shrink-0 items-center gap-2.5"
             aria-label="Yukino Codegen home"
           >
-            <span className="from-primary to-primary/70 shadow-primary/25 grid size-8 shrink-0 place-items-center rounded-lg bg-linear-to-br shadow-md transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-linear-to-br from-primary to-primary/70 shadow-md shadow-primary/25 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-6">
               <Sprout className="size-4.5 text-white" aria-hidden="true" />
             </span>
             <span
               className={cn(
-                "text-foreground text-[15px] font-bold tracking-tight",
+                "text-[15px] font-bold tracking-tight text-foreground",
                 // On the chat page the app identity is the focus, so the
                 // wordmark collapses to keep the header compact.
                 isChatRoute ? "hidden 2xl:inline" : "hidden sm:inline",
               )}
             >
-              Yukino <span className="text-primary font-semibold">Codegen</span>
+              Yukino <span className="font-semibold text-primary">Codegen</span>
             </span>
           </button>
           {app === undefined ? null : (
             <>
               <span
-                className="bg-border/80 hidden h-6 w-px shrink-0 sm:block"
+                className="hidden h-6 w-px shrink-0 bg-border/80 sm:block"
                 aria-hidden="true"
               />
               <HeaderAppIdentity app={app} />
@@ -171,7 +171,7 @@ export function GlobalHeader(): ReactNode {
                 <span className="hidden lg:inline">Download</span>
               </LoadingButton>
               <span
-                className="bg-border/80 mx-0.5 hidden h-6 w-px sm:block"
+                className="mx-0.5 hidden h-6 w-px bg-border/80 sm:block"
                 aria-hidden="true"
               />
             </>
@@ -219,21 +219,21 @@ function HeaderAppIdentity({ app }: { readonly app: AppVo }): ReactNode {
         <img
           src={app.appCover}
           alt=""
-          className="border-border/70 size-8 shrink-0 rounded-lg border object-cover"
+          className="size-8 shrink-0 rounded-lg border border-border/70 object-cover"
         />
       ) : (
         <span
-          className="from-primary to-primary/70 shadow-primary/20 grid size-8 shrink-0 place-items-center rounded-lg bg-linear-to-br text-[11px] font-bold text-white shadow-sm"
+          className="grid size-8 shrink-0 place-items-center rounded-lg bg-linear-to-br from-primary to-primary/70 text-[11px] font-bold text-white shadow-sm shadow-primary/20"
           aria-hidden="true"
         >
           {app.appName.trim().charAt(0).toUpperCase() || "A"}
         </span>
       )}
       <div className="max-w-[16rem] min-w-0">
-        <p className="text-foreground truncate text-[13px] leading-tight font-semibold">
+        <p className="truncate text-[13px] leading-tight font-semibold text-foreground">
           {app.appName}
         </p>
-        <p className="text-muted-foreground truncate text-[11px] leading-tight">
+        <p className="truncate text-[11px] leading-tight text-muted-foreground">
           {app.user?.userAccount ?? "Unknown User"}
         </p>
       </div>

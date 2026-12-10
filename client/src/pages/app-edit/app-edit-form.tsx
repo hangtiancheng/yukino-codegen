@@ -38,7 +38,7 @@ export function AppEditForm({
 
   return (
     <form
-      className="border-border/80 bg-card shadow-soft grid gap-4 rounded-xl border p-4"
+      className="grid gap-4 rounded-xl border border-border/80 bg-card p-4 shadow-soft"
       onSubmit={(event) => {
         event.preventDefault();
         event.stopPropagation();

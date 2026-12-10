@@ -46,7 +46,7 @@ export function AppDetailModal({
             <InfoRow label="Created">{formatDateTime(app?.createTime)}</InfoRow>
           </dl>
           {showActions ? (
-            <DialogFooter className="border-border border-t pt-4">
+            <DialogFooter className="border-t border-border pt-4">
               <Button onClick={onEdit}>
                 <Edit data-icon="inline-start" />
                 Edit
@@ -87,7 +87,7 @@ function InfoRow({
   return (
     <div className="grid grid-cols-[6rem_1fr] items-center gap-3">
       <dt className="text-muted-foreground">{label}</dt>
-      <dd className="text-foreground min-w-0">{children}</dd>
+      <dd className="min-w-0 text-foreground">{children}</dd>
     </div>
   );
 }

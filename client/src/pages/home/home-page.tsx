@@ -88,10 +88,10 @@ export function HomePage(): ReactNode {
           <div className="animate-soft-pulse absolute inset-0 bg-[radial-gradient(ellipse_38%_52%_at_50%_34%,var(--primary)_0%,transparent_66%)] opacity-[0.11]" />
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_30%_44%_at_50%_40%,oklch(0.72_0.12_140)_0%,transparent_66%)] opacity-[0.08]" />
         </div>
-        <span className="border-primary/20 bg-primary/8 text-primary shadow-primary/10 mb-5 inline-flex size-12 items-center justify-center rounded-2xl border shadow-md">
+        <span className="mb-5 inline-flex size-12 items-center justify-center rounded-2xl border border-primary/20 bg-primary/8 text-primary shadow-md shadow-primary/10">
           <Sprout className="size-6" aria-hidden="true" />
         </span>
-        <h1 className="text-foreground flex flex-col items-center text-3xl font-bold tracking-tight text-balance md:text-[2.75rem] md:leading-[1.12]">
+        <h1 className="flex flex-col items-center text-3xl font-bold tracking-tight text-balance text-foreground md:text-[2.75rem] md:leading-[1.12]">
           <span>Plant a prompt.</span>
           <span className="text-gradient-sage relative mt-1 font-extrabold">
             Grow an app.
@@ -99,7 +99,7 @@ export function HomePage(): ReactNode {
               viewBox="0 0 320 14"
               fill="none"
               aria-hidden="true"
-              className="text-primary/45 absolute -bottom-2 left-0 h-3 w-full"
+              className="absolute -bottom-2 left-0 h-3 w-full text-primary/45"
             >
               <path
                 d="M4 9C60 3 120 12 160 8s120-5 156-1"
@@ -111,7 +111,7 @@ export function HomePage(): ReactNode {
             </svg>
           </span>
         </h1>
-        <p className="text-muted-foreground mt-5 max-w-xl text-[15px] leading-relaxed text-pretty">
+        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-pretty text-muted-foreground">
           Describe the app you want and Yukino Codegen builds it — code, live
           preview, and all — ready to chat with, refine, and ship.
         </p>

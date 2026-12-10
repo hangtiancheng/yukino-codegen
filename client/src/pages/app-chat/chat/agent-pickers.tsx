@@ -34,7 +34,7 @@ export function ModelPicker({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Cpu className="text-primary size-5" aria-hidden="true" />
+            <Cpu className="size-5 text-primary" aria-hidden="true" />
             Select model
           </DialogTitle>
           <DialogDescription>
@@ -42,16 +42,16 @@ export function ModelPicker({
           </DialogDescription>
         </DialogHeader>
         {state === undefined ? null : state.status === "loading" ? (
-          <div className="text-muted-foreground flex items-center justify-center gap-2 py-6 text-sm">
+          <div className="flex items-center justify-center gap-2 py-6 text-sm text-muted-foreground">
             <Spinner className="size-4" />
             Discovering models…
           </div>
         ) : state.status === "error" ? (
-          <p className="text-destructive py-4 text-center text-sm">
+          <p className="py-4 text-center text-sm text-destructive">
             Model discovery failed.
           </p>
         ) : state.status === "empty" ? (
-          <p className="text-muted-foreground py-4 text-center text-sm">
+          <p className="py-4 text-center text-sm text-muted-foreground">
             The provider did not return any models.
           </p>
         ) : (
@@ -62,7 +62,7 @@ export function ModelPicker({
                 type="button"
                 onClick={() => onSelect(model.id)}
                 className={cn(
-                  "hover:bg-accent flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm",
+                  "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm hover:bg-accent",
                   model.id === state.current && "bg-accent/60",
                 )}
               >
@@ -71,7 +71,7 @@ export function ModelPicker({
                 </span>
                 {model.id === state.current ? (
                   <Check
-                    className="text-primary size-4 shrink-0"
+                    className="size-4 shrink-0 text-primary"
                     aria-hidden="true"
                   />
                 ) : null}
@@ -104,7 +104,7 @@ export function ThinkingPicker({
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Brain className="text-primary size-5" aria-hidden="true" />
+            <Brain className="size-5 text-primary" aria-hidden="true" />
             Thinking level
           </DialogTitle>
           <DialogDescription>
@@ -119,13 +119,13 @@ export function ThinkingPicker({
                 type="button"
                 onClick={() => onSelect(level)}
                 className={cn(
-                  "hover:bg-accent flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm capitalize",
+                  "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-sm capitalize hover:bg-accent",
                   level === form.current && "bg-accent/60",
                 )}
               >
                 <span className="flex-1">{level}</span>
                 {level === form.current ? (
-                  <Check className="text-primary size-4" aria-hidden="true" />
+                  <Check className="size-4 text-primary" aria-hidden="true" />
                 ) : null}
               </button>
             ))}
