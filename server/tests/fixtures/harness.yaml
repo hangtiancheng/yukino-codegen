@@ -1,0 +1,26 @@
+code_mode:
+  mode: "on"
+  inline_budget: 4321
+enable_coordinator_mode: true
+auto_retry: false
+auto_compaction: false
+steering_mode: one-at-a-time
+follow_up_mode: all
+enable_memory: true
+sandbox:
+  enabled: true
+  auto_allow: true
+  enable_network: true
+permission_mode: bypassPermissions
+hooks:
+  - event: PreToolUse
+    action: {type: command, command: "exit 1"}
+mcp_servers:
+  - name: global
+    command: ignored-global-command
+shell_path: /bin/sh
+skills:
+  paths: [./skills]
+  disabled: [fixture-disabled]
+env:
+  CODEGEN_FIXTURE_VAR: skip

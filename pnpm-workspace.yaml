@@ -1,0 +1,16 @@
+packages:
+  - server
+  - client
+
+allowBuilds:
+  '@mongodb-js/zstd': true
+  "@prisma/engines": false
+  esbuild: false
+  isolated-vm: true
+  msw: false
+  node-liblzma: true
+  node-pty: true
+  prisma: false
+  protobufjs: true
+
+minimumReleaseAge: 0

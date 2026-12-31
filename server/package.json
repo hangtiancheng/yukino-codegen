@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hono API, WebSocket agent sessions and sandboxed Vite previews for Yukino Codegen.",
+  "keywords": [
+    "yukino",
+    "code-generation",
+    "typescript",
+    "websocket",
+    "hono"
+  ],
+  "license": "MIT",
+  "author": "hangtiancheng (https://github.com/hangtiancheng)",
+  "homepage": "https://github.com/hangtiancheng/yukino-codegen#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hangtiancheng/yukino-codegen.git",
+    "directory": "server"
+  },
+  "bugs": {
+    "url": "https://github.com/hangtiancheng/yukino-codegen/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=12"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "pnpm prisma:generate && rollup -c ./rollup.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --maxWorkers=2",
+    "test:watch": "vitest --maxWorkers=2",
+    "test:live": "tsx tests/sdk-live-smoke.ts",
+    "test:integration": "tsx tests/integration.ts",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "prisma:validate": "prisma validate",
+    "prisma:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:deploy": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "check": "pnpm prisma:validate && pnpm prisma:generate && pnpm lint && pnpm typecheck && pnpm test && pnpm build",
+    "check:fix": "pnpm format && pnpm lint:fix && pnpm check",
+    "ci": "pnpm check",
+    "fix": "pnpm check:fix",
+    "tc": "pnpm typecheck",
+    "fmt": "pnpm format"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.18",
+    "@hono/node-ws": "^1.3.1",
+    "@hono/zod-validator": "^0.7.6",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@yukino.js/yukino": "file:../../yukino-code/packages/yukino",
+    "archiver": "^7.0.1",
+    "dayjs": "^1.11.23",
+    "dotenv": "^17.4.2",
+    "hono": "^4.13.16",
+    "ioredis": "^5.11.1",
+    "minio": "^8.0.7",
+    "pg": "^8.23.1",
+    "ws": "^8.22.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.4",
+    "@rollup/plugin-commonjs": "^29.0.3",
+    "@rollup/plugin-json": "^6.1.0",
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.1",
+    "@types/archiver": "^7.0.0",
+    "@types/node": "^24.19.2",
+    "@types/pg": "^8.23.1",
+    "@types/ws": "^8.18.2",
+    "prisma": "^7.10.1",
+    "rollup": "^4.67.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12"
+  }
+}
